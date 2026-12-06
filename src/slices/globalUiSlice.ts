@@ -59,7 +59,7 @@ export const createGlobalUiSlice: StateCreator<GlobalUiSlice> = (set, get) => {
 		popBlockCount: () => {
 			const next = get().blockCount - 1;
 			set({
-				blockCount: next >= 0 ? next : 0,
+				blockCount: Math.max(next, 0),
 			});
 		},
 		openBlockDialog(dialog) {
