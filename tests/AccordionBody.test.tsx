@@ -3,6 +3,23 @@ import React from "react";
 import { describe, expect, it, vi } from "vitest";
 import { AccordionBody } from "@/components/blocks/AccordionBody";
 
+// トグルの挙動を検証するためのラッパー。
+// React は関数内で定義されたコンポーネントを毎回別物として扱うため、
+// 状態を失わないようモジュールレベルに定義する。
+function TestWrapper() {
+	const [isOpen, setIsOpen] = React.useState(false);
+
+	return (
+		<AccordionBody
+			title="Test Title"
+			isOpen={isOpen}
+			onToggle={() => setIsOpen(!isOpen)}
+		>
+			<div>Test Content</div>
+		</AccordionBody>
+	);
+}
+
 describe("AccordionBody", () => {
 	it("should display title and content when open", () => {
 		const onToggle = vi.fn();
@@ -20,19 +37,6 @@ describe("AccordionBody", () => {
 	});
 
 	it("should handle toggle lifecycle (initial closed, open, close)", () => {
-		const TestWrapper = () => {
-			const [isOpen, setIsOpen] = React.useState(false);
-			return (
-				<AccordionBody
-					title="Test Title"
-					isOpen={isOpen}
-					onToggle={() => setIsOpen(!isOpen)}
-				>
-					<div>Test Content</div>
-				</AccordionBody>
-			);
-		};
-
 		render(<TestWrapper />);
 		const button = screen.getByRole("button");
 
